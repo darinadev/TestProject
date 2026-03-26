@@ -62,33 +62,21 @@ export default class OpportunityReport extends LightningElement {
         this.doInit();
     }
 
+    // On filter a table by year, stage or date
     handleChange(event) {
-        this.budgetYear = event.detail.value;
+        const field = event.target.name;
+        this[field] = event.detail.value;
         this.doInit();
     }
 
-    handleStageChange(event) {
-        this.selectedStage = event.detail.value;
-        this.doInit();
-    }
-
-    handleCloseDateFromChange(event) {
-        this.selectedCloseDateFrom = event.detail.value;
-        this.doInit();
-    }
-
-    handleCloseDateToChange(event) {
-        this.selectedCloseDateTo = event.detail.value;
-        this.doInit();
-    }
-
+    // On sort a table by chosen field
     handleSort (event) {
         this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc';
         this.sortName = event.currentTarget.dataset.field;
-        console.log('Sort' + this.sortDir + ' - ' + this.sortName)
         this.doInit();
     }
 
+    // Delete a record from table
     handleDelete(event) {
         if(confirm('Delete this record?')) {
             deleteRecord(event.currentTarget.dataset.field)
@@ -98,27 +86,30 @@ export default class OpportunityReport extends LightningElement {
         }
     }
 
+    // Open editing modal
+    handleEdit(event) {
+        this.recordId = event.currentTarget.dataset.field;
+        this.isModalOpen = true;
+    }
+
+    // On save editing modal
     handleSave() {
         this.isModalOpen = false;
         this.doInit();
         this.recordId = '';
     }
 
+    // On close editing modal
     handleClose() {
         this.isModalOpen = false;
-        console.log('Close', this.isModalOpen);
         this.recordId = '';
-    }
-
-    handleEdit(event) {
-        this.recordId = event.currentTarget.dataset.field;
-        this.isModalOpen = true;
     }
 
     convertToCSV(data) {
         const keys = Object.keys(data[0]).filter(key => key !== 'Id');
-        let fieldsCSV = keys.join(',') + '\n';
+        let fieldsCSV = keys.join(',') + '\n'; // Create CSV header row
 
+        // Convert each record into CSV row
         data.forEach(el => {
             let values = keys.map(key => {
                 let value = el[key] ? el[key] : '';
@@ -129,6 +120,7 @@ export default class OpportunityReport extends LightningElement {
         return fieldsCSV;
     }
 
+    // Export of filtering table data to CSV
     handleExport() {
         const data = [...this.opportunities];
 
@@ -136,6 +128,7 @@ export default class OpportunityReport extends LightningElement {
 
         const csv = this.convertToCSV(data);
 
+        // Link to trigger file download
         const element = document.createElement('a');
         element.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
         element.download = 'export.csv';
@@ -149,17 +142,17 @@ export default class OpportunityReport extends LightningElement {
             this.showSpinner = true;
             let params = { budgetYear: this.budgetYear, sortName: this.sortName, sortDir: this.sortDir.toUpperCase() };
 
-        if (this.selectedStage && this.selectedStage !== 'all') {
-            params.stage = this.selectedStage;
-        }
+            if (this.selectedStage && this.selectedStage !== 'all') {
+                params.stage = this.selectedStage;
+            }
 
-        if (this.selectedCloseDateFrom) {
-            params.closeDateFrom = this.selectedCloseDateFrom;
-        }
+            if (this.selectedCloseDateFrom) {
+                params.closeDateFrom = this.selectedCloseDateFrom;
+            }
 
-        if (this.selectedCloseDateTo) {
-            params.closeDateTo = this.selectedCloseDateTo;
-        }
+            if (this.selectedCloseDateTo) {
+                params.closeDateTo = this.selectedCloseDateTo;
+            }
             this.opportunities = await getOpportunitiesServer({ params });
             console.log('Opps = ', this.opportunities);
         } catch (e) {

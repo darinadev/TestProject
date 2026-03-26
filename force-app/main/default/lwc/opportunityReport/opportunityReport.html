@@ -27,10 +27,11 @@
                             <div class="stages">
                                 <span>Stage</span>
                                 <lightning-combobox
+                                    name="selectedStage"
                                     variant="label-hidden"
                                     value="Stage"
                                     options={stageOptions}
-                                    onchange={handleStageChange}
+                                    onchange={handleChange}
                                 ></lightning-combobox>
                             </div>
                         </th>
@@ -39,18 +40,20 @@
                             <span data-field="CloseDate" onclick={handleSort} class="sorted">Close Date</span>
                             <div class="dateInput">
                                 <lightning-input
+                                    name="selectedCloseDateFrom"
                                     type="date"
                                     value="From"
                                     variant="label-hidden"
-                                    onchange={handleCloseDateFromChange}
+                                    onchange={handleChange}
                                 ></lightning-input>
                             </div>
                             <div class="dateInput">
                                 <lightning-input
+                                    name="selectedCloseDateTo"
                                     type="date"
                                     value="To"
                                     variant="label-hidden"
-                                    onchange={handleCloseDateToChange}
+                                    onchange={handleChange}
                                 ></lightning-input>
                             </div>
                         </th>
