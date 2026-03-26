@@ -7,12 +7,8 @@ global class RecalculateOpportunitySizeBatch implements Database.Batchable<SObje
     global void execute(Database.BatchableContext BC, List<SObject> scope) {
         List<Opportunity> oppsToUpdate = new List<Opportunity>();
         for (Opportunity opp : (List<Opportunity>)scope) {
-            if (opp.Amount != null) {
-                if (opp.Amount < 1000) opp.Size__c = 'Small';
-                else if (opp.Amount > 100000) opp.Size__c = 'Large';
-                else opp.Size__c = 'Middle';
-                oppsToUpdate.add(opp);
-            }
+            opp.Size__c = OpportunityUtils.calculateSize(opp.Amount);
+            oppsToUpdate.add(opp);
         }
         if (!oppsToUpdate.isEmpty()) update oppsToUpdate;
     }
