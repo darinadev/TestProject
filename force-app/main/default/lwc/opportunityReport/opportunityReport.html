@@ -1,0 +1,129 @@
+<template>
+    <lightning-card title="Opportunity Report" icon-name="standard:opportunity">
+        <div slot="actions" class="actions">
+            <lightning-button 
+                label="Export to CSV" 
+                variant="brand-outline"
+                onclick={handleExport}>
+            </lightning-button>
+            <lightning-combobox
+                name="budgetYear"
+                label="Year"
+                value={budgetYear}
+                options={yearOptions}
+                onchange={handleChange}>
+            </lightning-combobox>
+        </div>
+
+        <div class="slds-p-around_medium">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout" >
+                <thead class="header">
+                    <tr class="tableWrapper">
+                        <th data-field="Name" onclick={handleSort} class="sorted">Name</th>
+                        <th>Fiscal Year</th>
+                        <th data-field="Amount" onclick={handleSort} class="sorted">Amount</th>
+                        <th>Size</th>
+                        <th >
+                            <div class="stages">
+                                <span>Stage</span>
+                                <lightning-combobox
+                                    variant="label-hidden"
+                                    value="Stage"
+                                    options={stageOptions}
+                                    onchange={handleStageChange}
+                                ></lightning-combobox>
+                            </div>
+                        </th>
+                        <th>Description</th>
+                        <th class="dates">
+                            <span data-field="CloseDate" onclick={handleSort} class="sorted">Close Date</span>
+                            <div class="dateInput">
+                                <lightning-input
+                                    type="date"
+                                    value="From"
+                                    variant="label-hidden"
+                                    onchange={handleCloseDateFromChange}
+                                ></lightning-input>
+                            </div>
+                            <div class="dateInput">
+                                <lightning-input
+                                    type="date"
+                                    value="To"
+                                    variant="label-hidden"
+                                    onchange={handleCloseDateToChange}
+                                ></lightning-input>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={opportunities} for:item="item">
+                        <tr class="tableWrapper" key={item.Id}>
+                            <td>{item.Name}</td>
+                            <td>{item.FiscalYear}</td>
+                            <td>
+                                <lightning-formatted-number
+                                    value={item.Amount}
+                                    format-style="currency"
+                                    currency-code="PLN">
+                                </lightning-formatted-number>
+                            </td>
+                            <td>{item.Size__c}</td>
+                            <td>{item.StageName}</td>
+                            <td>{item.Description}</td>
+                            <td class="dateLine">
+                                <div>{item.CloseDate}</div>
+                                <div>
+                                    <span
+                                        data-field={item.Id}
+                                        class="editBtn"
+                                        onclick={handleEdit}
+                                    >Edit</span>
+                                    <span
+                                        data-field={item.Id}
+                                        class="deleteBtn"
+                                        onclick={handleDelete}
+                                    >Delete</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    <tr>
+                        <td>
+                            <b>Total Amount: </b>
+                            <lightning-formatted-number
+                                value={totalAmount}
+                                format-style="currency"
+                                currency-code="PLN">
+                            </lightning-formatted-number>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open modal">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Edit opportunity</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-record-form
+                            record-id={recordId}
+                            object-api-name='Opportunity'
+                            mode="edit"
+                            fields={fields}
+                            oncancel={handleClose}
+                            onsuccess={handleSave}> 
+                        </lightning-record-form>
+                    </div>
+                </div>
+            </section>
+        </template>
+
+        <template lwc:if={showSpinner}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>

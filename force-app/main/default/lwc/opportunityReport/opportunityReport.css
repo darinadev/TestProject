@@ -1,0 +1,86 @@
+:host {
+    display: block;
+}
+
+.actions {
+    display: flex;
+    gap: 25px;
+    align-items: flex-end;
+}
+
+.slds-table {
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: auto;
+}
+
+.header {
+    background-color: transparent;
+}
+.header th:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+.header th:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.tableWrapper {
+    display: grid;
+    grid-template-columns: 15% 10% 10% 10% 18% 15% 22%;
+    align-items: center;
+}
+.tableWrapper th {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.stages, .dates {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+}
+.dateInput {
+    height: 40px;
+    position: relative;
+    padding-top: 4px;
+}
+.dateInput::after {
+    content: '';
+    display: block;
+    height: 16px;
+}
+
+.sorted {
+    cursor: pointer;
+}
+.sorted::after {
+    content: "⇅";
+    font-size: 0.7rem;
+    margin-left: 4px;
+}
+
+.dateLine {
+    display: flex;
+    justify-content: space-between;
+}
+
+.editBtn {
+    color: #2C5AF2;
+    cursor: pointer;
+}
+
+.deleteBtn {
+    color: #C7110A;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.modal {
+    background-color: rgba(0,0,0,0.7);    
+}
